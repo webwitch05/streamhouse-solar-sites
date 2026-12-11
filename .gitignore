@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets / config
+.env
+*.env
+.databrickscfg
+secrets/
+*.pem
+*.key
+
+# Data / Delta / checkpoints (never commit)
+data/
+landing/
+checkpoints/
+*_checkpoint/
+*.parquet
+*.delta/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
