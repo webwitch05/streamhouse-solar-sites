@@ -133,7 +133,8 @@ def apply_scd2(rows: list[dict], effective_from: str) -> None:
     insert_sql = f"""
         INSERT INTO {DIM}
             (site_id, capacity_kw, location, commissioned_date, valid_from, valid_to, is_current)
-        SELECT s.site_id, s.capacity_kw, s.location, s.commissioned_date, TIMESTAMP '{effective_from}', TIMESTAMP '9999-12-31', true
+        SELECT s.site_id, s.capacity_kw, s.location, s.commissioned_date, 
+                TIMESTAMP '{effective_from}', TIMESTAMP '9999-12-31', true
         FROM site_source s
         LEFT JOIN {DIM} d ON s.site_id = d.site_id AND d.is_current = true
         WHERE d.site_id IS NULL
