@@ -124,6 +124,8 @@ if missing:
 
 # COMMAND ----------
 
+rows_before = spark.table(BRONZE).count() if spark.catalog.tableExists(BRONZE) else 0
+
 query = (
     bronze_df.writeStream
     .option("checkpointLocation", CHECKPOINT)
@@ -135,8 +137,8 @@ if not hasattr(query, "awaitTermination"):
     raise NotImplementedError("Finish TODO 8-10: end the chain with .toTable(...) to start the stream.")
 query.awaitTermination()
 
-rows_this_run = sum(p["numInputRows"] for p in query.recentProgress)
-print(f"rows loaded this run: {rows_this_run}")
+rows_after = spark.table(BRONZE).count()
+print(f"rows loaded this run: {rows_after - rows_before}   (bronze total: {rows_after})")
 
 # COMMAND ----------
 
