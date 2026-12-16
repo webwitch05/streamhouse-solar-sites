@@ -209,6 +209,8 @@ print(f"bronze rows            : {n_bronze}")
 print(f"bronze distinct keys   : {bronze_keys}   (bronze rows minus duplicates)")
 print(f"silver + quarantine    : {n_silver + n_quarantine}")
 print(f"removed                : {n_bronze - n_silver - n_quarantine}   (duplicates + too late)")
+print(f"  of which duplicates  : {n_bronze - bronze_keys}")
+print(f"  of which too late    : {bronze_keys - n_silver - n_quarantine}   (dropped by the watermark)")
 
 silver_dupes = silver.groupBy("device_id", "event_time").count().filter("count > 1").count()
 silver_bad = silver.filter(~is_valid).count()
